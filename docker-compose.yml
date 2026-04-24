@@ -1,0 +1,14 @@
+services:
+  learning-bridge:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    environment:
+      DATABASE_PATH: /app/data/learning-bridge.db
+    volumes:
+      - learning_bridge_data:/app/data
+
+volumes:
+  learning_bridge_data:
